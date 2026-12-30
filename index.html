@@ -395,6 +395,46 @@
   .contact-info { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 15px; }
   .contact-info a { color: #888; text-decoration: none; padding: 5px; }
   .contact-info a:hover { color: #fff; }
+
+  /* Accès rapide : mes sites et mes fantasmes dès le premier écran */
+  .acces-rapide { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; align-items: start; }
+  .tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tuile {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 56px; padding: 8px;
+    background: rgba(0, 119, 255, 0.12); border: 1px solid #0077ff; border-radius: 2px;
+    color: #fff; font-size: 14px; font-weight: 700; line-height: 1.2;
+    text-align: center; text-decoration: none;
+  }
+  .tuile:hover { background: #0077ff; }
+  .tuile.or { border-color: #cc9900; background: rgba(204, 153, 0, 0.14); color: #ffcc33; }
+  .tuile.or:hover { background: #cc9900; color: #111; }
+  .tuile.rose { grid-column: 1 / -1; border-color: #ff2d8a; background: rgba(255, 45, 138, 0.12); color: #ff7abd; }
+  .tuile.rose:hover { background: #ff2d8a; color: #fff; }
+  .kink-hint { font-size: 12px; color: #888; }
+  header { padding: 16px 20px; margin-bottom: 15px; }
+  header h1 { margin: 0 0 4px; }
+  .scroll-hint { display: none; }
+  .rack-unit.acces { padding-top: 16px; padding-bottom: 16px; }
+  .acces .section-subtitle { margin-top: 12px; }
+
+  @media (max-width: 768px) {
+    header { padding: 10px; margin-bottom: 10px; }
+    header h1 { margin: 0 0 2px; }
+    header .tagline { font-size: 12px; letter-spacing: 0; }
+    .lang-toggle { position: absolute; top: 6px; right: 6px; left: auto; margin: 0; padding: 6px 8px; }
+    #langText { display: none; }
+
+    .acces-rapide { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .rack-unit.acces { padding: 10px; }
+    .rack-unit.acces::before { display: none; }
+    .rack-unit.acces h2 { margin-bottom: 8px; }
+    .tuiles { gap: 6px; }
+    .tuile { min-height: 44px; padding: 4px 6px; font-size: 13px; }
+    .acces .kink-hint, .acces .section-subtitle { display: none; }
+    .acces .badges { gap: 6px; margin-bottom: 6px; }
+    .acces .badge { padding: 7px 9px; }
+  }
 </style>
 </head>
 <body>
@@ -412,6 +452,64 @@
     </header>
 
     <div class="grid">
+      <div class="acces-rapide">
+      <div class="rack-unit acces" id="sites">
+        <h2><span class="led blue blink"></span><span data-fr="Mes sites" data-en="My sites">Mes sites</span></h2>
+        <div class="tuiles">
+          <a href="https://astro-master.duckdns.org/" class="tuile" target="_blank" rel="noopener"><span data-fr="Site de rencontre" data-en="Dating site">Site de rencontre</span></a>
+          <a href="https://mes-cous.ydns.eu/" class="tuile" target="_blank" rel="noopener"><span data-fr="Site des cous" data-en="Necks site">Site des cous</span></a>
+          <a href="https://under-control.duckdns.org/index.php" class="tuile" target="_blank" rel="noopener"><span data-fr="Under Control" data-en="Under Control">Under Control</span></a>
+          <a href="https://poids-majordome.ddns.net/" class="tuile or" target="_blank" rel="noopener"><span data-fr="Le Domaine d'Astro Master" data-en="Astro Master's Domain">Le Domaine d'Astro Master</span></a>
+          <a href="https://mes-cous.ydns.eu/index.php?view=expo" class="tuile rose" target="_blank" rel="noopener"><span data-fr="L'Expo" data-en="L'Expo">L'Expo</span> <b>18+</b></a>
+        </div>
+      </div>
+
+      <div class="rack-unit acces" id="fantasmes">
+        <h2><span class="led blue blink"></span><span data-fr="Pratiques et Fantasmes" data-en="Practices and Fantasies">Pratiques et Fantasmes</span></h2>
+        <p class="kink-hint" data-fr="[ Sélectionnez un élément pour lire la description ]" data-en="[ Select an item to read the description ]">[ Sélectionnez un élément pour lire la description ]</p>
+        
+        <h3 class="section-subtitle" data-fr="Orientation principale" data-en="Main Orientation">Orientation principale</h3>
+        <div class="badges">
+          <span class="badge primary" data-kink="cou">Fétichiste du cou</span>
+          <span class="badge" data-kink="dominant">Dominant actif</span>
+          <span class="badge primary" data-kink="gainer">Gainers</span>
+          <span class="badge primary" data-kink="chauve">Chauves</span>
+        </div>
+
+        <h3 class="section-subtitle" data-fr="Mes fantasmes et Rôles recherchés" data-en="My Fantasies and Desired Roles">Mes fantasmes et Rôles recherchés</h3>
+        <div class="badges">
+          <span class="badge" data-kink="gorge">Gorge profonde</span>
+          <span class="badge primary" data-kink="cou_esclave">Esclave du cou</span>
+          <span class="badge" data-kink="sissy">Sissy</span>
+          <span class="badge" data-kink="bouffon">Le Bouffon</span>
+          <span class="badge" data-kink="pony">Pony play</span>
+          <span class="badge" data-kink="puppy">Puppy play</span>
+          <span class="badge" data-kink="mollusque">Mollusque</span>
+          <span class="badge" data-kink="insecte">Insecte</span>
+          <span class="badge" data-kink="majordome">Majordome</span>
+          <span class="badge" data-kink="foot">Foot Slave</span>
+          <span class="badge" data-kink="raceplay">Raceplay</span>
+          <span class="badge" data-kink="garde">Garde du corps / Sécurité</span>
+          <span class="badge" data-kink="bear">Bear de compagnie</span>
+        </div>
+
+        <div id="kinkExplanation" class="kink-explanation">
+          <h3 id="kinkTitle"></h3>
+          <p id="kinkDescription" class="about-text"></p>
+        </div>
+
+        <div class="warning-box">
+          <h3 data-fr="LIMITES NON NÉGOCIABLES" data-en="NON-NEGOTIABLE LIMITS">LIMITES NON NÉGOCIABLES</h3>
+          <p data-fr="• Drogues, Alcool ou produits toxiques<br>• Pratiques anales et envois de photos de votre sexe ou de votre anus qui sont totalement inutiles<br>• Nudité non souhaitée car je préfère les costumes, combinaisons néoprène ou pagnes<br>• TOUTE PRATIQUE SEXUELLE AUTRE QUE LA GORGE PROFONDE" data-en="• Drugs, Alcohol or toxic substances<br>• Anal practices and sending photos of your genitals or anus which are completely useless<br>• Nudity is not appreciated as I prefer costumes, neoprene wetsuits or loincloths<br>• ANY SEXUAL PRACTICE OTHER THAN DEEP THROAT">
+            • Drogues, Alcool ou produits toxiques<br>
+            • Pratiques anales et envois de photos de votre sexe ou de votre anus qui sont totalement inutiles<br>
+            • Nudité non souhaitée car je préfère les costumes, combinaisons néoprène ou pagnes<br>
+            • TOUTE PRATIQUE SEXUELLE AUTRE QUE LA GORGE PROFONDE
+          </p>
+        </div>
+      </div>
+      </div>
+
       <div class="server-row">
         <div class="rack-unit u2 mobile-half">
           <h2><span class="led blue blink"></span><span data-fr="Site de rencontre" data-en="Dating Site">Site de rencontre</span></h2>
@@ -485,51 +583,6 @@
         <p class="about-text" data-fr="Passionné de systèmes informatiques avec une fascination pour l'observation des étoiles et l'exploration spatiale." data-en="Passionate about computer systems with a fascination for stargazing and space exploration.">
           Passionné de systèmes informatiques avec une fascination pour l'observation des étoiles et l'exploration spatiale.
         </p>
-      </div>
-
-      <div class="rack-unit u4 mobile-full">
-        <h2><span class="led blue blink"></span><span data-fr="Pratiques et Fantasmes" data-en="Practices and Fantasies">Pratiques et Fantasmes</span></h2>
-        <p class="kink-hint" data-fr="[ Sélectionnez un élément pour lire la description ]" data-en="[ Select an item to read the description ]">[ Sélectionnez un élément pour lire la description ]</p>
-        
-        <h3 class="section-subtitle" data-fr="Orientation principale" data-en="Main Orientation">Orientation principale</h3>
-        <div class="badges">
-          <span class="badge primary" data-kink="cou">Fétichiste du cou</span>
-          <span class="badge" data-kink="dominant">Dominant actif</span>
-          <span class="badge primary" data-kink="gainer">Gainers</span>
-          <span class="badge primary" data-kink="chauve">Chauves</span>
-        </div>
-
-        <h3 class="section-subtitle" data-fr="Mes fantasmes et Rôles recherchés" data-en="My Fantasies and Desired Roles">Mes fantasmes et Rôles recherchés</h3>
-        <div class="badges">
-          <span class="badge" data-kink="gorge">Gorge profonde</span>
-          <span class="badge primary" data-kink="cou_esclave">Esclave du cou</span>
-          <span class="badge" data-kink="sissy">Sissy</span>
-          <span class="badge" data-kink="bouffon">Le Bouffon</span>
-          <span class="badge" data-kink="pony">Pony play</span>
-          <span class="badge" data-kink="puppy">Puppy play</span>
-          <span class="badge" data-kink="mollusque">Mollusque</span>
-          <span class="badge" data-kink="insecte">Insecte</span>
-          <span class="badge" data-kink="majordome">Majordome</span>
-          <span class="badge" data-kink="foot">Foot Slave</span>
-          <span class="badge" data-kink="raceplay">Raceplay</span>
-          <span class="badge" data-kink="garde">Garde du corps / Sécurité</span>
-          <span class="badge" data-kink="bear">Bear de compagnie</span>
-        </div>
-
-        <div class="warning-box">
-          <h3 data-fr="LIMITES NON NÉGOCIABLES" data-en="NON-NEGOTIABLE LIMITS">LIMITES NON NÉGOCIABLES</h3>
-          <p data-fr="• Drogues, Alcool ou produits toxiques<br>• Pratiques anales et envois de photos de votre sexe ou de votre anus qui sont totalement inutiles<br>• Nudité non souhaitée car je préfère les costumes, combinaisons néoprène ou pagnes<br>• TOUTE PRATIQUE SEXUELLE AUTRE QUE LA GORGE PROFONDE" data-en="• Drugs, Alcohol or toxic substances<br>• Anal practices and sending photos of your genitals or anus which are completely useless<br>• Nudity is not appreciated as I prefer costumes, neoprene wetsuits or loincloths<br>• ANY SEXUAL PRACTICE OTHER THAN DEEP THROAT">
-            • Drogues, Alcool ou produits toxiques<br>
-            • Pratiques anales et envois de photos de votre sexe ou de votre anus qui sont totalement inutiles<br>
-            • Nudité non souhaitée car je préfère les costumes, combinaisons néoprène ou pagnes<br>
-            • TOUTE PRATIQUE SEXUELLE AUTRE QUE LA GORGE PROFONDE
-          </p>
-        </div>
-
-        <div id="kinkExplanation" class="kink-explanation">
-          <h3 id="kinkTitle"></h3>
-          <p id="kinkDescription" class="about-text"></p>
-        </div>
       </div>
 
       <div class="rack-unit u2 mobile-full">
@@ -607,6 +660,7 @@
         document.getElementById('kinkTitle').textContent = data.title;
         document.getElementById('kinkDescription').textContent = data.description;
         document.getElementById('kinkExplanation').classList.add('show');
+        document.getElementById('kinkExplanation').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
     });
 
